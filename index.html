@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhavana | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* --- Global Styles --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #f0f4f8; color: #1a202c; line-height: 1.6; transition: all 0.4s ease; }
+    h1,h2,h3 { font-family: 'Poppins', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 90%; max-width: 1200px; margin: auto; }
+    section { padding: 80px 0; }
+
+    /* --- Dark Theme --- */
+    body.dark { background: #0f172a; color: #f1f5f9; }
+    body.dark h2, body.dark h3 { color: #60a5fa; }
+    body.dark .btn { background: #3b82f6; color: #fff; }
+    body.dark .btn:hover { background: #60a5fa; }
+
+    /* --- Navbar --- */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 50px; border-bottom: 2px solid #6c63ff;
+      transition: all 0.3s ease;
+    }
+    .navbar h1 { color: #fff; font-size: 1.6rem; font-weight: 700; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 25px; }
+    .nav-links a { color: #fff; font-weight: 500; position: relative; }
+    .nav-links a::after {
+      content: ''; position: absolute; width: 0%; height: 2px; left: 0; bottom: -4px;
+      background: #ffd700; transition: 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active::after { width: 100%; }
+    .theme-toggle {
+      background: #fff; color: #6c63ff; border: none;
+      padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .theme-toggle:hover { background: #6c63ff; color: #fff; }
+
+    /* --- Hero Section --- */
+    .hero {
+      height: 100vh; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center; color: #fff;
+      background: linear-gradient(-45deg, #ff6ec4, #7873f5, #42e695, #fbc7d4);
+      background-size: 400% 400%; animation: gradientShift 15s ease infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+      padding-top: 80px;
+    }
+    @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .hero h1 { font-size: 3.2rem; margin-bottom: 0.5rem; animation: fadeIn 2s ease forwards; opacity: 0; }
+    .hero h2 { font-size: 1.5rem; font-weight: 400; margin-bottom: 2rem; animation: fadeIn 2.5s ease forwards; opacity: 0; }
+    .btn-group { display: flex; gap: 1rem; justify-content: center; animation: fadeIn 3s ease forwards; opacity: 0; }
+    .btn {
+      padding: 0.8rem 1.6rem; border-radius: 50px; background: #fff; color: #6c63ff;
+      font-weight: 600; transition: all 0.3s ease;
+    }
+    .btn:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+
+    /* --- Section Headers --- */
+    section h2 { text-align: center; font-size: 2.2rem; margin-bottom: 40px; color: #6c63ff; position: relative; }
+    section h2::after { content: ''; width: 80px; height: 3px; background: #42e695; display: block; margin: 10px auto 0; border-radius: 2px; }
+
+    /* --- About Section --- */
+    .about p { max-width: 800px; margin: auto; font-size: 1.1rem; color: #4a5568; }
+
+    /* --- Skills Section --- */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+    .skill-card {
+      background: #fff; padding: 25px; border-radius: 16px; box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      cursor: pointer; background: linear-gradient(135deg,#6c63ff,#42e695);
+      color: #fff;
+    }
+    .skill-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+    .skill-card h3 { margin-bottom: 15px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill-item { background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 50px; font-size: 0.9rem; transition: 0.3s; }
+    .skill-item:hover { background: #fff; color: #6c63ff; }
+
+    /* --- Projects Section --- */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    .project-card {
+      background: #fff; padding: 25px; border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+      background: linear-gradient(120deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+      transform: skewX(-25deg); transition: 0.5s;
+    }
+    .project-card:hover::before { left: 125%; }
+    .project-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .project-card h3 { color: #6c63ff; margin-bottom: 10px; }
+
+    /* --- Timeline --- */
+    .timeline { position: relative; margin: 20px auto; padding-left: 30px; max-width: 700px; }
+    .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 3px; background: #6c63ff; }
+    .timeline-item { margin-bottom: 30px; transition: transform 0.5s ease; }
+    .timeline-item h3 { color: #42e695; margin-bottom: 5px; }
+    .timeline-item span { font-size: 0.9rem; color: #718096; }
+
+    /* --- Certifications --- */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .cert-card { background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center; font-weight: 600; transition: transform 0.4s, background 0.4s; cursor: pointer;
+    }
+    .cert-card:hover { transform: translateY(-6px); background: #6c63ff; color: #fff; }
+
+    /* --- Contact --- */
+    .contact { text-align: center; }
+    .social-links { margin-top: 25px; display: flex; gap: 20px; justify-content: center; }
+    .social-links a {
+      padding: 12px 18px; border-radius: 12px; background: #6c63ff; color: #fff; transition: all 0.3s; font-weight: 600;
+    }
+    .social-links a:hover { background: #42e695; transform: scale(1.1); }
+
+    /* --- Scroll To Top Button --- */
+    #scrollTopBtn {
+      position: fixed; bottom: 25px; right: 25px; background: #6c63ff; color: #fff;
+      border: none; padding: 14px 18px; border-radius: 50%; font-size: 22px; cursor: pointer; display: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3); transition: 0.3s; z-index: 1000;
+    }
+    #scrollTopBtn:hover { background: #42e695; transform: scale(1.1); }
+
+    /* --- Scroll Animations --- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* --- Responsive --- */
+    @media(max-width: 768px) {
+      .navbar { flex-direction: column; padding: 10px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 15px; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero h2 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h1>Bhavana</h1>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Ellichetty Bhavana</h1>
+    <h2>B.Tech CSE | Full-Stack & AI Enthusiast</h2>
+    <div class="btn-group">
+      <a href="B:\tap\.vscode\portfolio\bhavana (3).pdf" class="btn" target="_blank">Download CV</a>
+      <a href="#contact" class="btn">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about container reveal" id="about">
+    <h2>About Me</h2>
+    <p>
+      Enthusiastic and self-motivated B.Tech (CSE) student with a strong foundation in programming and full-stack development. 
+      Proficient in Python, Java, SQL, and frontend technologies. Passionate about learning and applying technical skills 
+      to solve real-world problems and contribute to dynamic environments.
+    </p>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills container reveal" id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Technical Skills</h3>
+        <div class="skill-list">
+          <span class="skill-item">Python</span>
+          <span class="skill-item">Java</span>
+          <span class="skill-item">C</span>
+          <span class="skill-item">SQL/MySQL</span>
+          <span class="skill-item">HTML</span>
+          <span class="skill-item">CSS</span>
+          <span class="skill-item">JavaScript</span>
+          <span class="skill-item">Hibernate</span>
+          <span class="skill-item">Spring</span>
+          <span class="skill-item">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Soft Skills</h3>
+        <div class="skill-list">
+          <span class="skill-item">Problem Solving</span>
+          <span class="skill-item">Leadership</span>
+          <span class="skill-item">Communication</span>
+          <span class="skill-item">Logical Thinking</span>
+          <span class="skill-item">Public Speaking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects container reveal" id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Tomato Leaf Disease Detection</h3>
+        <p>Web-based system to detect diseases in tomato plants using CNN, MobileNet, and ResNet models. Built with Python backend and responsive frontend.</p>
+      </div>
+      <div class="project-card">
+        <h3>Handwritten Digit Recognition</h3>
+        <p>Digit recognition system using MNIST dataset and CNN achieving 92.5% accuracy. Implemented with Python, TensorFlow, and OpenCV.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="experience container reveal" id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item"><h3>Tap Academy — Full Stack Web Development</h3><span>Jan 2025 – Jul 2025</span></div>
+      <div class="timeline-item"><h3>InternPe — AI & ML Intern</h3><span>Dec 2024 – Feb 2025</span></div>
+      <div class="timeline-item"><h3>Octanet Services Pvt Ltd — Web Development</h3><span>Aug 2024 – Sep 2024</span></div>
+      <div class="timeline-item"><h3>Main Flow Services — Full Stack Web Development</h3><span>Jul 2024 – Sep 2024</span></div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="education container reveal" id="education">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="timeline-item"><h3>B.Tech CSE — Sreenivasa Institute of Tech</h3><span>2021 – 2025 | CGPA: 9.16</span></div>
+      <div class="timeline-item"><h3>Sri Chaitanya Junior College</h3><span>2019 – 2021 | 84.8%</span></div>
+      <div class="timeline-item"><h3>Little Flower EM School</h3><span>2019 | CGPA: 9.7</span></div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="certifications container reveal" id="certifications">
+    <h2>Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card">IoT — NPTEL (2025)</div>
+      <div class="cert-card">Python Basics — EDX (2024)</div>
+      <div class="cert-card">SQL — EDX (2024)</div>
+      <div class="cert-card">ChatGPT AI Tools — BE10X (2024)</div>
+      <div class="cert-card">AI — Simplilearn (2024)</div>
+      <div class="cert-card">Python Programming — Elewayte (2024)</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact container reveal" id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:bhavana2012004@gmail.com">bhavana2012004@gmail.com</a></p>
+    <p>Phone: <a href="tel:+919381134563">+91 9381134563</a></p>
+    <div class="social-links">
+      <a href="https://github.com/bhavanabhavya20" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/ellichettybhavana2004/" target="_blank">LinkedIn</a>
+      <a href="https://www.hackerrank.com/profile/bhavana2012004" target="_blank">HackerRank</a>
+      <a href="https://www.geeksforgeeks.org/user/bhavanxqnn/" target="_blank">GeeksforGeeks</a>
+    </div>
+  </section>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn">&#8679;</button>
+
+  <!-- Scripts -->
+  <script>
+    // Scroll animations
+    const reveals = document.querySelectorAll('.reveal');
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    reveals.forEach(reveal => appearOnScroll.observe(reveal));
+
+    // Scroll-to-top button
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) { scrollBtn.style.display = "block"; }
+      else { scrollBtn.style.display = "none"; }
+    });
+    scrollBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Active nav highlight
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-links a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const secTop = sec.offsetTop - 100;
+        if (scrollY >= secTop) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href").includes(current)) link.classList.add("active");
+      });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggle.textContent = document.body.classList.contains("dark") ? "☀️ Light" : "🌙 Dark";
+    });
+  </script>
+</body>
+</html>
